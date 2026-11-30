@@ -109,11 +109,6 @@
           "description": "Timezone for meal plans and timers.",
           "required": false
         },
-        "TOKEN_TIME": {
-          "defaultValue": "48",
-          "description": "Hours a login stays valid.",
-          "required": false
-        },
         "SMTP_HOST": {
           "defaultValue": "",
           "description": "Optional SMTP host for invitations and password resets (outbound SMTP needs Railway Pro).",
