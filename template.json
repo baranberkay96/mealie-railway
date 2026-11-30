@@ -1,0 +1,237 @@
+{
+  "name": "Mealie 3.31 Recipe Manager and Meal Planner (Postgres)",
+  "idSeed": "Mealie 3.31 Recipe Manager and Meal Planner (Postgres)",
+  "description": "Recipes, meal plans and shopping lists; URL import, admin preset.",
+  "category": "Other",
+  "tags": [
+    "mealie",
+    "recipes",
+    "meal-planner",
+    "shopping-list",
+    "cooking",
+    "postgres",
+    "self-hosted"
+  ],
+  "image": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/mealie.svg",
+  "upstream": {
+    "repo": "mealie-recipes/mealie",
+    "version": "v3.31.0",
+    "license": "AGPL-3.0",
+    "images": {
+      "mealie": "ghcr.io/mealie-recipes/mealie:v3.31.0@sha256:97e21ac96e9a8d1ee15aaf558ba3f14998936b9d6f334e40ebb4c6c2127dc12f (2026-11-13)",
+      "postgres": "ghcr.io/railwayapp-templates/postgres-ssl:18.6@sha256:f21aa09ec7ef7cd3611a2cda42defc47487d584130fdb86bd0fb47108ab83267"
+    },
+    "checked": "2026-11-30"
+  },
+  "services": {
+    "Mealie": {
+      "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/mealie.svg",
+      "source": {
+        "repo": "baranberkay96/mealie-railway",
+        "rootDirectory": "/services/mealie"
+      },
+      "startCommand": null,
+      "preDeployCommand": null,
+      "healthcheckPath": "/api/app/about",
+      "healthcheckTimeout": 900,
+      "restartPolicyType": "ALWAYS",
+      "numReplicas": 1,
+      "cronSchedule": null,
+      "publicDomain": true,
+      "targetPort": 9000,
+      "tcpProxy": null,
+      "volume": {
+        "mountPath": "/app/data"
+      },
+      "variables": {
+        "PORT": {
+          "defaultValue": "9000",
+          "description": "Port Mealie listens on.",
+          "required": false
+        },
+        "BASE_URL": {
+          "defaultValue": "https://${{RAILWAY_PUBLIC_DOMAIN}}",
+          "description": "Public URL (links in e-mails and shares). Change it when you add a custom domain.",
+          "required": false
+        },
+        "MEALIE_ADMIN_EMAIL": {
+          "defaultValue": "admin@example.com",
+          "description": "Admin login e-mail, set on the first deploy. Use your own address.",
+          "required": false
+        },
+        "MEALIE_ADMIN_NAME": {
+          "defaultValue": "Admin",
+          "description": "Admin display name.",
+          "required": false
+        },
+        "MEALIE_ADMIN_PASSWORD": {
+          "defaultValue": "${{secret(20, \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\")}}",
+          "description": "Admin password (8+ characters), used on the first deploy only. Change it later in your profile.",
+          "required": false
+        },
+        "ALLOW_SIGNUP": {
+          "defaultValue": "false",
+          "description": "Keep public sign-up closed; invite users from the admin settings.",
+          "required": false
+        },
+        "DB_ENGINE": {
+          "defaultValue": "postgres",
+          "description": "Use PostgreSQL.",
+          "required": false
+        },
+        "POSTGRES_SERVER": {
+          "defaultValue": "${{Postgres.RAILWAY_PRIVATE_DOMAIN}}",
+          "description": "Postgres host on the private network.",
+          "required": false
+        },
+        "POSTGRES_PORT": {
+          "defaultValue": "5432",
+          "description": "Postgres port.",
+          "required": false
+        },
+        "POSTGRES_USER": {
+          "defaultValue": "${{Postgres.POSTGRES_USER}}",
+          "description": "Postgres user.",
+          "required": false
+        },
+        "POSTGRES_PASSWORD": {
+          "defaultValue": "${{Postgres.POSTGRES_PASSWORD}}",
+          "description": "Postgres password.",
+          "required": false
+        },
+        "POSTGRES_DB": {
+          "defaultValue": "${{Postgres.POSTGRES_DB}}",
+          "description": "Postgres database.",
+          "required": false
+        },
+        "TZ": {
+          "defaultValue": "UTC",
+          "description": "Timezone for meal plans and timers.",
+          "required": false
+        },
+        "TOKEN_TIME": {
+          "defaultValue": "48",
+          "description": "Hours a login stays valid.",
+          "required": false
+        },
+        "SMTP_HOST": {
+          "defaultValue": "",
+          "description": "Optional SMTP host for invitations and password resets (outbound SMTP needs Railway Pro).",
+          "required": false
+        },
+        "SMTP_PORT": {
+          "defaultValue": "587",
+          "description": "SMTP port.",
+          "required": false
+        },
+        "SMTP_FROM_EMAIL": {
+          "defaultValue": "",
+          "description": "Sender address.",
+          "required": false
+        },
+        "SMTP_USER": {
+          "defaultValue": "",
+          "description": "SMTP user name.",
+          "required": false
+        },
+        "SMTP_PASSWORD": {
+          "defaultValue": "",
+          "description": "SMTP password.",
+          "required": false
+        },
+        "OPENAI_API_KEY": {
+          "defaultValue": "",
+          "description": "Optional: OpenAI key for AI recipe import from images and text.",
+          "required": false
+        },
+        "RAILWAY_DEPLOYMENT_DRAINING_SECONDS": {
+          "defaultValue": "20",
+          "description": "Grace period for open requests on redeploy.",
+          "required": false
+        }
+      }
+    },
+    "Postgres": {
+      "icon": "https://devicons.railway.app/i/postgresql.svg",
+      "source": {
+        "image": "ghcr.io/railwayapp-templates/postgres-ssl:18.6@sha256:f21aa09ec7ef7cd3611a2cda42defc47487d584130fdb86bd0fb47108ab83267"
+      },
+      "startCommand": null,
+      "preDeployCommand": null,
+      "healthcheckPath": null,
+      "healthcheckTimeout": null,
+      "restartPolicyType": "ON_FAILURE",
+      "restartPolicyMaxRetries": 10,
+      "numReplicas": 1,
+      "cronSchedule": null,
+      "publicDomain": false,
+      "targetPort": null,
+      "tcpProxy": null,
+      "volume": {
+        "mountPath": "/var/lib/postgresql/data"
+      },
+      "variables": {
+        "PGDATA": {
+          "defaultValue": "/var/lib/postgresql/data/pgdata",
+          "description": "Location where the database will be initialized",
+          "required": false
+        },
+        "PGHOST": {
+          "defaultValue": "${{RAILWAY_PRIVATE_DOMAIN}}",
+          "description": "Railway Private Domain Name.",
+          "required": false
+        },
+        "PGPORT": {
+          "defaultValue": "5432",
+          "description": "Port to connect to Postgres.",
+          "required": false
+        },
+        "PGUSER": {
+          "defaultValue": "${{ POSTGRES_USER }}",
+          "description": "Required variable for Data panel",
+          "required": false
+        },
+        "PGDATABASE": {
+          "defaultValue": "${{POSTGRES_DB}}",
+          "description": "Required variable for the data panel.",
+          "required": false
+        },
+        "PGPASSWORD": {
+          "defaultValue": "${{POSTGRES_PASSWORD}}",
+          "description": "Required variable for Data panel",
+          "required": false
+        },
+        "POSTGRES_DB": {
+          "defaultValue": "railway",
+          "description": "Default database created when image is started.",
+          "required": false
+        },
+        "DATABASE_URL": {
+          "defaultValue": "postgresql://${{PGUSER}}:${{POSTGRES_PASSWORD}}@${{RAILWAY_PRIVATE_DOMAIN}}:5432/${{PGDATABASE}}",
+          "description": "Private connection URL.",
+          "required": false
+        },
+        "POSTGRES_USER": {
+          "defaultValue": "postgres",
+          "description": "User to connect to Postgres DB",
+          "required": false
+        },
+        "SSL_CERT_DAYS": {
+          "defaultValue": "820",
+          "description": "SSL certificate expiry in days.",
+          "required": false
+        },
+        "POSTGRES_PASSWORD": {
+          "defaultValue": "${{ secret(32, \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ\") }}",
+          "description": "Password to connect to DB",
+          "required": false
+        },
+        "RAILWAY_DEPLOYMENT_DRAINING_SECONDS": {
+          "defaultValue": "60",
+          "description": "Allow Postgres to cleanly shut down",
+          "required": false
+        }
+      }
+    }
+  }
+}
